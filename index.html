@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>沖天炮賭局計分</title>
+<script>window.LIFF_ID = "2012848330-0aboSwAN";  /* 填入 LINE Developers 給的 LIFF ID */</script>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>*{box-sizing:border-box} body{margin:0} [hidden]{display:none!important} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one 720px column of soft white "sticker" cards under a scalloped light-green header; cute golf-day look.
+   Single light theme by choice (white face). Lilac / mint / butter mark birdie / par / bogey. */
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF; --panel: #FFFFFF; --panel-2: #F8F6FF; --ink: #3B3552; --muted: #8E88A6; --line: #ECE7F7;
+  --pink: #3FB97F; --pink-soft: #E4F6EC; --mint: #3EC495; --mint-soft: #E3F8F0; --sky: #5BB8F5; --sky-soft: #E4F3FD;
+  --butter: #FFD66B; --butter-ink: #B98500; --lilac: #9B7BFF; --lilac-soft: #EFE9FF; --coral: #FF6F7D;
+  --win: #2FAE7E; --lose: #F0607A;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --f-cute: "Zen Maru Gothic", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --f-num: "Baloo 2", "Zen Maru Gothic", system-ui, sans-serif;
+  --r: 18px; --s2: 8px; --s3: 12px; --s4: 16px;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+  background-image: radial-gradient(var(--line) 1.2px, transparent 1.3px); background-size: 22px 22px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--pink-soft); }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 64px; display: grid; gap: var(--s4); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--pink-soft); color: var(--ink); }
+header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: radial-gradient(circle at 10px 0, var(--pink-soft) 10px, transparent 10.5px) 0 0 / 20px 10px repeat-x; }
+header.top .in { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 0; }
+header.top h1 { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: var(--s2); font-family: var(--f-cute); font-weight: 700; font-size: 21px; letter-spacing: .04em; }
+header.top h1 > span { display: inline-flex; align-items: center; gap: 8px; }
+header.top h1 .ball { width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: inset -3px -3px 0 rgba(155,123,255,.18), 0 2px 0 var(--pink);
+  background-image: radial-gradient(var(--line) 1.4px, transparent 1.5px); background-size: 5px 5px; flex: none; }
+header.top h1 .gp { color: var(--pink); }
+header.top h1 small { font-family: var(--f-body); font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: 0; background: #fff; padding: 2px 10px; border-radius: 999px; }
+nav.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; padding-bottom: 8px; }
+nav.tabs button { all: unset; cursor: pointer; text-align: center; padding: 7px 0; font-size: 14px; font-weight: 700; color: var(--muted); border-radius: 999px; font-family: var(--f-cute); }
+nav.tabs button[aria-selected="true"] { color: #fff; background: var(--pink); box-shadow: 0 3px 0 #2E9A66; }
+nav.tabs button:focus-visible { outline: 3px solid var(--lilac); outline-offset: 2px; }
+section.card { background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: var(--s4); display: grid; gap: var(--s3); min-width: 0; box-shadow: 0 5px 0 var(--line); }
+h2 { margin: 0; font-family: var(--f-cute); font-size: 16px; font-weight: 700; text-wrap: balance; display: flex; align-items: center; gap: 8px; }
+h2::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--butter); box-shadow: 0 0 0 4px #FFF4D2; }
+.note { color: var(--muted); font-size: 13px; margin: 0; }
+label { font-size: 12px; color: var(--muted); font-weight: 500; }
+input[type="text"], input[type="number"], select { font: inherit; color: var(--ink); background: var(--panel-2); border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; width: 100%; box-sizing: border-box; }
+input:focus-visible, select:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--lilac); outline-offset: 2px; }
+.btn { font: inherit; font-family: var(--f-cute); font-weight: 700; cursor: pointer; border-radius: 999px; padding: 9px 18px; border: 2px solid var(--line); background: #fff; color: var(--ink); box-shadow: 0 3px 0 var(--line); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.btn.primary { background: var(--mint); color: #fff; border-color: var(--mint); box-shadow: 0 3px 0 #2A9E76; }
+.btn.danger { color: var(--lose); }
+.btn:disabled { opacity: .35; cursor: default; }
+.row { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+.players { display: grid; gap: var(--s2); }
+.prow { display: grid; grid-template-columns: 30px 1fr 76px 36px; gap: var(--s2); align-items: center; }
+.prow .idx { font-family: var(--f-num); font-size: 17px; font-weight: 700; color: #fff; background: var(--sky); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
+.prow .avg { grid-column: 2 / 4; font-size: 12px; color: var(--muted); margin-top: -4px; }
+.prow .x { all: unset; cursor: pointer; text-align: center; color: var(--muted); font-size: 18px; }
+.roster { display: flex; flex-wrap: wrap; gap: 6px; }
+.roster button { all: unset; cursor: pointer; font-size: 13px; padding: 4px 11px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); font-variant-numeric: tabular-nums; }
+.roster button[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+.pars { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.pars div { display: grid; gap: 2px; text-align: center; }
+.pars span { font-size: 11px; color: var(--muted); font-family: var(--f-num); }
+.pars select { padding: 4px 0; text-align: center; font-family: var(--f-num); font-size: 16px; font-weight: 700; border-radius: 10px; }
+.game { border-top: 2px dashed var(--line); padding-top: var(--s3); display: grid; gap: var(--s2); }
+.game:first-of-type { border-top: 0; padding-top: 0; }
+.game .head { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.game .head b { font-size: 15px; font-family: var(--f-cute); }
+.switch { position: relative; width: 48px; height: 28px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch i { position: absolute; inset: 0; border-radius: 999px; background: var(--line); pointer-events: none; transition: background .2s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.08); transition: transform .2s; }
+.switch input:checked + i { background: var(--mint); }
+.switch input:checked + i::after { transform: translateX(20px); }
+.switch input:focus-visible + i { outline: 3px solid var(--lilac); outline-offset: 2px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--s2); }
+.opts > div { display: grid; gap: 2px; }
+.game[data-off="true"] .opts, .game[data-off="true"] .warn, .game[data-off="true"] #gsbt-hint { display: none; }
+.warn { font-size: 13px; color: var(--butter-ink); margin: 0; }
+
+/* scoring */
+.holebar { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: var(--s2); }
+.holebar .hn { text-align: center; display: grid; justify-items: center; }
+.holebar .hn i { font-family: var(--f-num); font-weight: 700; font-size: 12px; letter-spacing: .18em; color: var(--pink); font-style: normal; }
+.holebar .hn b { font-family: var(--f-num); font-weight: 800; font-size: 54px; line-height: 1; color: var(--ink); }
+.holebar .hn b small { font-size: 20px; color: var(--muted); font-weight: 700; }
+.holebar .hn > span { font-size: 13px; font-weight: 700; color: var(--mint); background: var(--mint-soft); padding: 1px 12px; border-radius: 999px; margin-top: 4px; }
+.holebar button { font-size: 26px; height: 56px; padding: 0; }
+.dots { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 3px; }
+.dots button { all: unset; cursor: pointer; aspect-ratio: 1; max-width: 100%; border-radius: 50%; background: var(--panel-2); border: 2px solid var(--line); font-family: var(--f-num); font-weight: 700; font-size: 11px; display: grid; place-items: center; color: var(--muted); box-sizing: border-box; }
+.dots button.done { background: var(--mint-soft); border-color: #BDEBD9; color: #2E9A66; }
+.dots button.cur { background: var(--pink); border-color: var(--pink); color: #fff; transform: scale(1.12); }
+.entry { display: grid; gap: 8px; }
+.erow { display: grid; grid-template-columns: 6px 1fr 50px 64px 50px; gap: var(--s2); align-items: center; background: var(--panel-2); padding: 8px 8px 8px 0; border-radius: 16px; }
+.erow .bar { align-self: stretch; background: var(--line); border-radius: 0 6px 6px 0; }
+.erow .bar.ta { background: var(--sky); } .erow .bar.tb { background: var(--coral); }
+.erow .nm { display: grid; min-width: 0; }
+.erow .nm b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.erow .nm span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.erow .nm .team { display: inline-block; font-family: var(--f-cute); font-weight: 700; font-size: 11px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; color: #fff; border-radius: 999px; }
+.team-a { background: var(--sky); } .team-b { background: var(--coral); }
+.erow button { height: 50px; font-size: 24px; padding: 0; border-radius: 50%; }
+.erow .val { text-align: center; font-family: var(--f-num); font-size: 34px; font-weight: 800; height: 56px; line-height: 60px; border-radius: 16px; background: #fff; border: 2px solid var(--line); cursor: pointer; font-variant-numeric: tabular-nums; }
+.erow .val.under { color: var(--lilac); background: var(--lilac-soft); border-color: var(--lilac); }
+.erow .val.par { color: var(--mint); background: var(--mint-soft); border-color: #BDEBD9; }
+.erow .val.bogey { color: var(--butter-ink); background: #FFF6DC; border-color: #FFE7A6; }
+.erow .val.over { color: var(--ink); }
+.erow .val.empty { color: var(--muted); font-size: 22px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border-radius: 50%; }
+.legend .lg-u::before { background: var(--lilac); } .legend .lg-p::before { background: var(--mint); } .legend .lg-b::before { background: var(--butter); }
+
+/* leaderboard */
+.tower { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tower li { display: grid; grid-template-columns: 40px 1fr auto 64px; align-items: center; gap: var(--s2); background: var(--panel-2); padding: 6px 12px 6px 6px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.tower .p { font-family: var(--f-num); font-weight: 800; font-size: 15px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); color: var(--muted); }
+.tower li:nth-child(1) .p { background: var(--butter); border-color: var(--butter); color: #6B4E00; }
+.tower li:nth-child(2) .p { background: #DCE3EE; border-color: #DCE3EE; color: #4D5870; }
+.tower li:nth-child(3) .p { background: #F5C6A5; border-color: #F5C6A5; color: #7A4220; }
+.tower .n { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tower .v { font-family: var(--f-num); font-weight: 800; font-size: 18px; text-align: right; }
+.tower .g { font-size: 12px; color: var(--muted); text-align: right; }
+.hres { display: grid; gap: 4px; font-size: 14px; }
+.hres div { display: grid; gap: 2px; border-bottom: 2px dashed var(--line); padding-block: 6px; }
+.hres div:last-child { border-bottom: 0; }
+.hres span:first-child { font-size: 12px; color: var(--muted); }
+.hres span:last-child { font-variant-numeric: tabular-nums; }
+
+/* tables */
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 2px dashed var(--line); white-space: nowrap; }
+th { font-size: 12px; color: var(--muted); font-weight: 700; }
+th:first-child, td:first-child { text-align: left; }
+.pos { color: var(--win); font-weight: 700; } .neg { color: var(--lose); font-weight: 700; } .zero { color: var(--muted); }
+.card-t td.u { color: var(--lilac); font-weight: 800; }
+.pay { display: grid; gap: 8px; }
+.pay div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s2); padding: 10px 16px; background: var(--panel-2); border-radius: 999px; }
+.pay b { font-family: var(--f-num); font-weight: 800; font-size: 22px; color: var(--pink); }
+.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; }
+.podium div { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.podium .nm { font-weight: 700; font-size: 14px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium .pt { font-family: var(--f-num); font-weight: 800; font-size: 15px; }
+.podium .st { width: 100%; display: grid; place-items: center; font-family: var(--f-num); font-weight: 800; font-size: 26px; border-radius: 18px 18px 6px 6px; }
+.podium .s1 { height: 88px; background: var(--butter); color: #6B4E00; } .podium .s2 { height: 64px; background: #DCE3EE; color: #4D5870; } .podium .s3 { height: 48px; background: #F5C6A5; color: #7A4220; }
+.rules dt { font-family: var(--f-cute); font-weight: 700; margin-top: var(--s3); color: var(--pink); }
+.rules dd { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.confirm { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="top"><div class="in">
+  <h1><span><i class="ball" aria-hidden="true"></i>沖天炮<span class="gp">小白球賭局</span></span> <small id="hdr-sub">新豐高爾夫球場</small></h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-setup" aria-selected="true" data-tab="setup">設定</button>
+    <button role="tab" id="tab-score" aria-selected="false" data-tab="score">計分</button>
+    <button role="tab" id="tab-settle" aria-selected="false" data-tab="settle">結算</button>
+    <button role="tab" id="tab-rules" aria-selected="false" data-tab="rules">玩法說明</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- 設定 -->
+  <div id="v-setup" data-view>
+    <div style="display:grid;gap:var(--s4)">
+      <section class="card">
+        <h2>球員</h2>
+        <p class="note">2 到 6 人，輸入每位球員的名字。拉斯和金銀銅鐵（排名制）要剛好 4 人。</p>
+        <div class="players" id="players"></div>
+        <div class="row"><button class="btn" id="add-player" type="button">＋ 加入球員</button></div>
+        <div class="roster" id="roster"></div>
+      </section>
+
+      <section class="card">
+        <h2>球場與標準桿</h2>
+        <div class="row">
+          <select id="course" aria-label="球場路線" style="max-width:220px">
+            <option value="zx">新豐 中 → 西</option>
+            <option value="xz">新豐 西 → 中</option>
+            <option value="custom">自訂</option>
+          </select>
+        </div>
+        <div><label>前九</label><div class="pars" id="pars-f"></div></div>
+        <div><label>後九</label><div class="pars" id="pars-b"></div></div>
+        <p class="note" id="par-total"></p>
+      </section>
+
+      <section class="card" id="games">
+        <h2>玩法與點數</h2>
+        <p class="note">每一種都可開關，點數單位自訂（1 點代表多少由你們決定）。</p>
+
+        <div class="game" data-game="stroke">
+          <div class="head"><b>總桿</b><span class="switch"><input type="checkbox" id="g-stroke" aria-label="開啟總桿"><i></i></span></div>
+          <div class="opts">
+            <div><label for="g-stroke-mode">計法</label><select id="g-stroke-mode"><option value="diff">按桿差，每桿</option><option value="fixed">每對輸贏一注</option></select></div>
+            <div><label for="g-stroke-v">點數</label><input type="number" id="g-stroke-v" min="0" step="1" inputmode="decimal"></div>
+          </div>
+        </div>
+
+        <div class="game" data-game="las">
+          <div class="head"><b>拉斯（總和）</b><span class="switch"><input type="checkbox" id="g-las" aria-label="開啟拉斯"><i></i></span></div>
+          <p class="warn" id="w-las" hidden>拉斯需要剛好 4 位球員。</p>
+          <div class="opts">
+            <div><label for="g-las-mode">計法</label><select id="g-las-mode"><option value="win">每洞輸贏一注</option><option value="diff">按兩隊桿差</option></select></div>
+            <div><label for="g-las-v">每人每注點數</label><input type="number" id="g-las-v" min="0" step="1" inputmode="decimal"></div>
+            <div><label for="g-las-bd">博蒂以下</label><select id="g-las-bd"><option value="2">該洞加倍</option><option value="1">不加倍</option></select></div>
+          </div>
+        </div>
+
+        <div class="game" data-game="gsbt">
+          <div class="head"><b>金銀銅鐵</b><span class="switch"><input type="checkbox" id="g-gsbt" aria-label="開啟金銀銅鐵"><i></i></span></div>
+          <p class="warn" id="w-gsbt" hidden>排名制需要剛好 4 位球員，可改用對標準桿制。</p>
+          <div class="opts">
+            <div style="grid-column:1/-1"><label for="g-gsbt-mode">算法</label><select id="g-gsbt-mode"><option value="rank">每洞排名：1 金、2 銀、3 銅、4 鐵</option><option value="par">對標準桿：老鷹金、博蒂銀、帕銅、柏忌鐵</option></select></div>
+          </div>
+          <div class="opts" id="gsbt-rank">
+            <div><label for="g-gr0">金（第 1）</label><input type="number" id="g-gr0" step="1" inputmode="decimal"></div>
+            <div><label for="g-gr1">銀（第 2）</label><input type="number" id="g-gr1" step="1" inputmode="decimal"></div>
+            <div><label for="g-gr2">銅（第 3）</label><input type="number" id="g-gr2" step="1" inputmode="decimal"></div>
+            <div><label for="g-gr3">鐵（第 4）</label><input type="number" id="g-gr3" step="1" inputmode="decimal"></div>
+          </div>
+          <div class="opts" id="gsbt-par">
+            <div><label for="g-gp0">金（老鷹以下）</label><input type="number" id="g-gp0" min="0" step="1" inputmode="decimal"></div>
+            <div><label for="g-gp1">銀（博蒂）</label><input type="number" id="g-gp1" min="0" step="1" inputmode="decimal"></div>
+            <div><label for="g-gp2">銅（帕）</label><input type="number" id="g-gp2" min="0" step="1" inputmode="decimal"></div>
+            <div><label for="g-gp3">鐵（柏忌）</label><input type="number" id="g-gp3" min="0" step="1" inputmode="decimal"></div>
+          </div>
+          <p class="note" id="gsbt-hint"></p>
+        </div>
+
+        <div class="game" data-game="skins">
+          <div class="head"><b>Skins 吃洞</b><span class="switch"><input type="checkbox" id="g-skins" aria-label="開啟 Skins"><i></i></span></div>
+          <div class="opts">
+            <div><label for="g-skins-v">每洞每人點數</label><input type="number" id="g-skins-v" min="0" step="1" inputmode="decimal"></div>
+          </div>
+        </div>
+
+        <div class="game" data-game="nassau">
+          <div class="head"><b>比洞 Nassau（前九、後九、全場）</b><span class="switch"><input type="checkbox" id="g-nassau" aria-label="開啟比洞"><i></i></span></div>
+          <div class="opts">
+            <div><label for="g-nassau-v">每段點數</label><input type="number" id="g-nassau-v" min="0" step="1" inputmode="decimal"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row" id="reset-row">
+          <button class="btn primary" type="button" id="go-score">開始計分</button>
+          <button class="btn danger" type="button" id="reset">清空成績，開新局</button>
+        </div>
+        <div class="confirm" id="reset-confirm" hidden>
+          <span>確定清空這一局所有成績？球員和玩法設定會保留。</span>
+          <button class="btn danger" type="button" id="reset-yes">清空</button>
+          <button class="btn" type="button" id="reset-no">取消</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 計分 -->
+  <div id="v-score" data-view hidden>
+    <div style="display:grid;gap:var(--s4)">
+      <section class="card">
+        <div class="holebar">
+          <button class="btn" type="button" id="prev" aria-label="上一洞">‹</button>
+          <div class="hn"><i>HOLE</i><b><span id="hole-no">1</span><small>/18</small></b><span id="hole-par">Par 4</span></div>
+          <button class="btn" type="button" id="next" aria-label="下一洞">›</button>
+        </div>
+        <div class="dots" id="dots"></div>
+        <div class="entry" id="entry"></div>
+        <div class="legend"><span class="lg-u">博蒂以下</span><span class="lg-p">帕</span><span class="lg-b">柏忌</span></div>
+        <p class="note">點中間數字直接填標準桿，再用 − ＋ 調整。左側色條是拉斯分隊。</p>
+      </section>
+      <section class="card">
+        <h2>即時排名</h2>
+        <ol class="tower" id="tower"></ol>
+      </section>
+      <section class="card">
+        <h2>本洞結果</h2>
+        <div class="hres" id="hres"></div>
+      </section>
+      <section class="card">
+        <h2>各玩法累計</h2>
+        <div class="tw"><table id="run-table"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 結算 -->
+  <div id="v-settle" data-view hidden>
+    <div style="display:grid;gap:var(--s4)">
+      <section class="card">
+        <h2>頒獎台</h2>
+        <div class="podium" id="podium"></div>
+      </section>
+      <section class="card">
+        <h2>誰付誰</h2>
+        <p class="note" id="settle-note"></p>
+        <div class="pay" id="pay"></div>
+        <div class="row"><button class="btn primary" type="button" id="share-line">傳到 LINE 群組</button><span class="note" id="share-msg" aria-live="polite"></span></div>
+      </section>
+      <section class="card">
+        <h2>各玩法輸贏（點）</h2>
+        <div class="tw"><table id="game-table"></table></div>
+      </section>
+      <section class="card">
+        <h2>計分卡</h2>
+        <div class="tw"><table id="card-table" class="card-t"></table></div>
+      </section>
+      <section class="card" id="skins-card">
+        <h2>Skins 每洞</h2>
+        <div class="tw"><table id="skins-table"></table></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 規則 -->
+  <div id="v-rules" data-view hidden>
+    <section class="card rules">
+      <h2>玩法說明</h2>
+      <dl>
+        <dt>總桿</dt>
+        <dd>每兩位球員之間比總桿。「按桿差」是輸的人付桿差 × 每桿點數；「每對輸贏一注」是桿數少的人贏一注，同桿不算。讓桿（差點）會先從總桿扣掉；打未滿 18 洞時，讓桿依已打洞數比例計算。</dd>
+        <dt>拉斯（總和）</dt>
+        <dd>4 人每洞分兩隊比兩人桿數相加。第 1 洞依球員順序 1、4 號對 2、3 號；之後每洞依前一洞成績，第 1 名配第 4 名，對第 2、3 名。同桿時沿用前一洞的順序。贏的隊每人收、輸的隊每人付；「按兩隊桿差」時點數乘上桿差。有人打出博蒂以下可設定該洞加倍。</dd>
+        <dt>金銀銅鐵：排名制</dt>
+        <dd>4 人每洞依桿數排第 1 到第 4，分別拿金、銀、銅、鐵的點數。同桿的人平分名次點數。點數加起來要等於 0，才不會有人多收或少付。</dd>
+        <dt>金銀銅鐵：對標準桿制</dt>
+        <dd>打出老鷹以下（含一桿進洞）是金、博蒂是銀、帕是銅、柏忌是鐵，打出的人向其他每一位球員各收對應點數。雙柏忌以上不收。</dd>
+        <dt>Skins 吃洞</dt>
+        <dd>每洞桿數最少且只有一人時，那個人吃下這洞，其他人各付點數給他。最少桿有兩人以上同桿時不算，點數累積到下一洞。第 18 洞仍平手時，累積的點數不結算。</dd>
+        <dt>比洞 Nassau</dt>
+        <dd>每兩位球員之間逐洞比，贏洞數多的人贏該段。前九、後九、全場各算一注，平手不算。</dd>
+        <dt>注意</dt>
+        <dd>讓桿只套用在總桿。其他玩法都看實際桿數。成績只存在這台手機的瀏覽器，換手機或清除瀏覽資料會消失。</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  const ROSTER = {};
+  const COURSES = {
+    zx: [5,4,4,3,4,4,5,3,4, 4,4,3,4,5,3,4,4,5],
+    xz: [4,4,3,4,5,3,4,4,5, 5,4,4,3,4,4,5,3,4],
+  };
+  const KEY = 'ctp-golfbet-v1';
+  const defaults = () => ({
+    players: [{ name: '', hcp: 0 }, { name: '', hcp: 0 }, { name: '', hcp: 0 }, { name: '', hcp: 0 }],
+    course: 'zx', par: COURSES.zx.slice(), scores: [], cur: 0,
+    g: {
+      stroke: { on: true, mode: 'diff', v: 1 },
+      las: { on: true, mode: 'win', v: 1, bd: 2 },
+      gsbt: { on: true, mode: 'rank', rank: [2, 1, -1, -2], par: [5, 3, 1, 0] },
+      skins: { on: false, v: 1 },
+      nassau: { on: false, v: 5 },
+    },
+  });
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { S = defaults(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); } for (const c of kids) if (c != null) n.append(c); return n; };
+  const fmt = (x) => { const r = Math.round(x * 10) / 10; return (r > 0 ? '+' : '') + (Number.isInteger(r) ? r : r.toFixed(1)); };
+  const cls = (x) => x > 0.001 ? 'pos' : x < -0.001 ? 'neg' : 'zero';
+  const names = () => S.players.map((p, i) => p.name.trim() || `球員${i + 1}`);
+  const N = () => S.players.length;
+  function syncScores() {
+    while (S.scores.length < N()) S.scores.push(Array(18).fill(null));
+    S.scores.length = N();
+    for (const r of S.scores) { while (r.length < 18) r.push(null); }
+  }
+  syncScores();
+  const holeDone = (h) => S.scores.every((r) => r[h] != null);
+
+  /* ---------- tabs ---------- */
+  function show(tab) {
+    for (const b of document.querySelectorAll('nav.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    for (const v of document.querySelectorAll('[data-view]')) v.hidden = v.id !== 'v-' + tab;
+    if (tab === 'score') renderScore();
+    if (tab === 'settle') renderSettle();
+    window.scrollTo(0, 0);
+  }
+  for (const b of document.querySelectorAll('nav.tabs button')) b.addEventListener('click', () => show(b.dataset.tab));
+
+  /* ---------- setup ---------- */
+  function renderPlayers() {
+    const box = $('players'); box.replaceChildren();
+    S.players.forEach((p, i) => {
+      const name = el('input', { type: 'text', id: 'pn' + i, value: p.name, placeholder: `球員${i + 1} 姓名`, list: 'roster-list', 'aria-label': `球員${i + 1} 姓名` });
+      name.addEventListener('input', () => { p.name = name.value; save(); renderRosterChips(); avgLine(); });
+      const hcp = el('input', { type: 'number', id: 'ph' + i, value: p.hcp, step: '1', inputmode: 'decimal', 'aria-label': `球員${i + 1} 讓桿`, title: '總桿讓桿（差點）' });
+      hcp.addEventListener('input', () => { p.hcp = Number(hcp.value) || 0; save(); });
+      const x = el('button', { class: 'x', type: 'button', 'aria-label': `移除球員${i + 1}`, text: '×', onclick: () => { if (N() <= 2) return; S.players.splice(i, 1); S.scores.splice(i, 1); save(); renderSetup(); } });
+      const avg = el('div', { class: 'avg' });
+      const avgLine = () => { const a = ROSTER[p.name.trim()]; avg.textContent = a ? `歷史平均 ${a} 桿・右欄填總桿讓桿` : '右欄填總桿讓桿（差點），不讓填 0'; };
+      avgLine();
+      box.append(el('div', { class: 'prow' }, el('span', { class: 'idx', text: String(i + 1) }), name, hcp, x, el('span'), avg));
+    });
+    $('add-player').disabled = N() >= 6;
+  }
+  function renderRosterChips() {
+    const box = $('roster'); box.replaceChildren();
+    const used = new Set(S.players.map((p) => p.name.trim()));
+    for (const [n, a] of Object.entries(ROSTER)) {
+      box.append(el('button', { type: 'button', 'aria-pressed': String(used.has(n)), title: `平均 ${a}`, text: `${n} ${a}`, onclick: () => {
+        if (used.has(n)) { const i = S.players.findIndex((p) => p.name.trim() === n); S.players[i].name = ''; }
+        else { let i = S.players.findIndex((p) => !p.name.trim()); if (i < 0) { if (N() >= 6) return; S.players.push({ name: '', hcp: 0 }); i = N() - 1; } S.players[i].name = n; }
+        save(); renderSetup();
+      } }));
+    }
+  }
+  function renderPars() {
+    for (const [boxId, off] of [['pars-f', 0], ['pars-b', 9]]) {
+      const box = $(boxId); box.replaceChildren();
+      for (let h = off; h < off + 9; h++) {
+        const sel = el('select', { id: 'par' + h, 'aria-label': `第 ${h + 1} 洞標準桿` });
+        for (const v of [3, 4, 5]) sel.append(el('option', { value: v, text: v }));
+        sel.value = S.par[h];
+        sel.addEventListener('change', () => { S.par[h] = Number(sel.value); S.course = 'custom'; $('course').value = 'custom'; save(); parTotal(); });
+        box.append(el('div', {}, el('span', { text: h + 1 }), sel));
+      }
+    }
+    parTotal();
+  }
+  const parTotal = () => { const f = S.par.slice(0, 9).reduce((a, b) => a + b, 0), b = S.par.slice(9).reduce((a, b) => a + b, 0); $('par-total').textContent = `前九 ${f}・後九 ${b}・合計 ${f + b}`; };
+  $('course').addEventListener('change', (e) => { S.course = e.target.value; if (COURSES[S.course]) S.par = COURSES[S.course].slice(); save(); renderPars(); });
+  $('add-player').addEventListener('click', () => { if (N() < 6) { S.players.push({ name: '', hcp: 0 }); syncScores(); save(); renderSetup(); } });
+
+  function bindGames() {
+    const G = S.g;
+    const bind = (id, get, set, ev = 'input') => { const n = $(id); if (n.type === 'checkbox') n.checked = get(); else n.value = get(); n.addEventListener(ev, () => { set(n.type === 'checkbox' ? n.checked : n.value); save(); gameState(); }); };
+    for (const k of ['stroke', 'las', 'gsbt', 'skins', 'nassau']) bind('g-' + k, () => G[k].on, (v) => { G[k].on = v; }, 'change');
+    bind('g-stroke-mode', () => G.stroke.mode, (v) => { G.stroke.mode = v; }, 'change');
+    bind('g-stroke-v', () => G.stroke.v, (v) => { G.stroke.v = Number(v) || 0; });
+    bind('g-las-mode', () => G.las.mode, (v) => { G.las.mode = v; }, 'change');
+    bind('g-las-v', () => G.las.v, (v) => { G.las.v = Number(v) || 0; });
+    bind('g-las-bd', () => G.las.bd, (v) => { G.las.bd = Number(v); }, 'change');
+    bind('g-gsbt-mode', () => G.gsbt.mode, (v) => { G.gsbt.mode = v; }, 'change');
+    for (let i = 0; i < 4; i++) {
+      bind('g-gr' + i, () => G.gsbt.rank[i], (v) => { G.gsbt.rank[i] = Number(v) || 0; });
+      bind('g-gp' + i, () => G.gsbt.par[i], (v) => { G.gsbt.par[i] = Number(v) || 0; });
+    }
+    bind('g-skins-v', () => G.skins.v, (v) => { G.skins.v = Number(v) || 0; });
+    bind('g-nassau-v', () => G.nassau.v, (v) => { G.nassau.v = Number(v) || 0; });
+  }
+  function gameState() {
+    for (const g of document.querySelectorAll('.game')) g.dataset.off = String(!S.g[g.dataset.game].on);
+    $('w-las').hidden = N() === 4;
+    const rank = S.g.gsbt.mode === 'rank';
+    $('w-gsbt').hidden = !rank || N() === 4;
+    $('gsbt-rank').hidden = !rank; $('gsbt-par').hidden = rank;
+    const sum = S.g.gsbt.rank.reduce((a, b) => a + b, 0);
+    $('gsbt-hint').textContent = rank ? (Math.abs(sum) > 0.001 ? `目前四個名次加總是 ${fmt(sum)}，要等於 0 才平衡。` : '四個名次加總為 0，收付平衡。') : '打出的人向其他每位球員各收這個點數。';
+    $('gsbt-hint').className = rank && Math.abs(sum) > 0.001 ? 'warn' : 'note';
+  }
+  function renderSetup() {
+    syncScores(); renderPlayers(); renderRosterChips(); gameState();
+    let dl = $('roster-list');
+    if (!dl) { dl = el('datalist', { id: 'roster-list' }); document.body.append(dl); dl.replaceChildren(...Object.keys(ROSTER).map((n) => el('option', { value: n }))); }
+  }
+  $('go-score').addEventListener('click', () => show('score'));
+  $('reset').addEventListener('click', () => { $('reset-row').hidden = true; $('reset-confirm').hidden = false; });
+  $('reset-no').addEventListener('click', () => { $('reset-row').hidden = false; $('reset-confirm').hidden = true; });
+  $('reset-yes').addEventListener('click', () => { S.scores = []; S.cur = 0; syncScores(); save(); $('reset-row').hidden = false; $('reset-confirm').hidden = true; show('score'); });
+
+  /* ---------- engines ---------- */
+  // Las pairing for each hole: [teamA indices, teamB indices]
+  function lasPairs() {
+    const out = []; let order = [0, 1, 2, 3];
+    for (let h = 0; h < 18; h++) {
+      if (h > 0 && holeDone(h - 1)) {
+        const prev = order.slice();
+        order = prev.slice().sort((a, b) => S.scores[a][h - 1] - S.scores[b][h - 1] || prev.indexOf(a) - prev.indexOf(b));
+      }
+      out.push([[order[0], order[3]], [order[1], order[2]]]);
+    }
+    return out;
+  }
+  function compute() {
+    const n = N(), nm = names();
+    const games = {}; const zero = () => Array(n).fill(0);
+    const done = []; for (let h = 0; h < 18; h++) if (holeDone(h)) done.push(h);
+    const per = []; for (let h = 0; h < 18; h++) per.push({});
+    // stroke
+    if (S.g.stroke.on) {
+      const t = zero(); const frac = done.length / 18;
+      const gross = S.scores.map((r) => done.reduce((a, h) => a + r[h], 0));
+      const net = gross.map((g, i) => g - S.players[i].hcp * frac);
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        if (!done.length) continue;
+        const d = net[j] - net[i]; // >0 => i better
+        let amt = S.g.stroke.mode === 'diff' ? d * S.g.stroke.v : Math.sign(d) * S.g.stroke.v;
+        t[i] += amt; t[j] -= amt;
+      }
+      games.stroke = { label: '總桿', t, gross, net };
+    }
+    // las
+    let pairs = null;
+    if (S.g.las.on && n === 4) {
+      const t = zero(); pairs = lasPairs();
+      for (const h of done) {
+        const [A, B] = pairs[h];
+        const sa = S.scores[A[0]][h] + S.scores[A[1]][h], sb = S.scores[B[0]][h] + S.scores[B[1]][h];
+        const birdie = S.scores.some((r) => r[h] <= S.par[h] - 1);
+        const mult = birdie ? S.g.las.bd : 1;
+        let unit = S.g.las.mode === 'diff' ? Math.abs(sa - sb) : (sa === sb ? 0 : 1);
+        const amt = unit * S.g.las.v * mult;
+        if (sa !== sb) { const [W, L] = sa < sb ? [A, B] : [B, A]; for (const i of W) t[i] += amt; for (const i of L) t[i] -= amt; }
+        per[h].las = { A, B, sa, sb, amt, mult };
+      }
+      games.las = { label: '拉斯', t };
+    }
+    // gsbt
+    if (S.g.gsbt.on) {
+      const t = zero(); const G = S.g.gsbt;
+      if (G.mode === 'rank' && n === 4) {
+        for (const h of done) {
+          const sc = S.scores.map((r) => r[h]);
+          const idx = [0, 1, 2, 3].sort((a, b) => sc[a] - sc[b]);
+          const pts = zero(); let k = 0;
+          while (k < 4) { let e = k; while (e + 1 < 4 && sc[idx[e + 1]] === sc[idx[k]]) e++; const avg = G.rank.slice(k, e + 1).reduce((a, b) => a + b, 0) / (e - k + 1); for (let q = k; q <= e; q++) pts[idx[q]] = avg; k = e + 1; }
+          pts.forEach((p, i) => (t[i] += p)); per[h].gsbt = pts;
+        }
+        games.gsbt = { label: '金銀銅鐵', t };
+      } else if (G.mode === 'par') {
+        for (const h of done) {
+          const pts = zero();
+          S.scores.forEach((r, i) => { const d = r[h] - S.par[h]; const tier = d <= -2 ? 0 : d === -1 ? 1 : d === 0 ? 2 : d === 1 ? 3 : -1; if (tier < 0) return; const v = G.par[tier]; pts[i] += v * (n - 1); for (let j = 0; j < n; j++) if (j !== i) pts[j] -= v; });
+          pts.forEach((p, i) => (t[i] += p)); per[h].gsbt = pts;
+        }
+        games.gsbt = { label: '金銀銅鐵', t };
+      }
+    }
+    // skins
+    let skinsLog = [];
+    if (S.g.skins.on) {
+      const t = zero(); let carry = 0;
+      for (let h = 0; h < 18; h++) {
+        if (!holeDone(h)) { skinsLog.push({ h, pending: true, carry }); continue; }
+        carry += 1; const sc = S.scores.map((r) => r[h]); const mn = Math.min(...sc); const who = sc.map((v, i) => v === mn ? i : -1).filter((i) => i >= 0);
+        if (who.length === 1) { const w = who[0]; const amt = S.g.skins.v * carry; for (let j = 0; j < n; j++) if (j !== w) { t[j] -= amt; t[w] += amt; } skinsLog.push({ h, w, skins: carry, amt: amt * (n - 1) }); per[h].skins = { w, skins: carry }; carry = 0; }
+        else { skinsLog.push({ h, tie: true, carry }); per[h].skins = { tie: true, carry }; }
+      }
+      games.skins = { label: 'Skins', t, carry };
+    }
+    // nassau
+    if (S.g.nassau.on) {
+      const t = zero(); const seg = [[0, 9], [9, 18], [0, 18]];
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        for (const [a, b] of seg) {
+          let wi = 0, wj = 0, played = 0;
+          for (let h = a; h < b; h++) if (holeDone(h)) { played++; const x = S.scores[i][h], y = S.scores[j][h]; if (x < y) wi++; else if (y < x) wj++; }
+          if (!played) continue;
+          if (wi > wj) { t[i] += S.g.nassau.v; t[j] -= S.g.nassau.v; } else if (wj > wi) { t[j] += S.g.nassau.v; t[i] -= S.g.nassau.v; }
+        }
+      }
+      games.nassau = { label: '比洞', t };
+    }
+    const total = zero(); for (const g of Object.values(games)) g.t.forEach((v, i) => (total[i] += v));
+    return { nm, games, total, done, per, pairs, skinsLog };
+  }
+  function transfers(total, nm) {
+    const cred = [], debt = [];
+    total.forEach((v, i) => { const r = Math.round(v * 100) / 100; if (r > 0) cred.push([i, r]); else if (r < 0) debt.push([i, -r]); });
+    cred.sort((a, b) => b[1] - a[1]); debt.sort((a, b) => b[1] - a[1]);
+    const out = []; let c = 0, d = 0;
+    while (c < cred.length && d < debt.length) {
+      const amt = Math.min(cred[c][1], debt[d][1]);
+      out.push({ from: nm[debt[d][0]], to: nm[cred[c][0]], amt });
+      cred[c][1] -= amt; debt[d][1] -= amt;
+      if (cred[c][1] < 0.005) c++; if (debt[d][1] < 0.005) d++;
+    }
+    return out;
+  }
+
+  /* ---------- score view ---------- */
+  function renderScore() {
+    syncScores();
+    const h = S.cur, nm = names(), R = compute();
+    $('hole-no').textContent = h + 1;
+    const half = h < 9 ? '前九' : '後九';
+    $('hole-par').textContent = `${half}・Par ${S.par[h]}`;
+    $('prev').disabled = h === 0; $('next').disabled = h === 17;
+    const dots = $('dots'); dots.replaceChildren();
+    for (let k = 0; k < 18; k++) dots.append(el('button', { type: 'button', class: (holeDone(k) ? 'done ' : '') + (k === h ? 'cur' : ''), 'aria-label': `第 ${k + 1} 洞`, text: k + 1, onclick: () => { S.cur = k; save(); renderScore(); } }));
+    const pairs = R.pairs ? R.pairs[h] : null;
+    const box = $('entry'); box.replaceChildren();
+    S.players.forEach((p, i) => {
+      const v = S.scores[i][h];
+      const gross = S.scores[i].reduce((a, x) => a + (x || 0), 0);
+      const parPlayed = S.scores[i].reduce((a, x, k) => a + (x != null ? S.par[k] : 0), 0);
+      const nameB = el('b', { text: nm[i] });
+      if (pairs) { const inA = pairs[0].includes(i); nameB.append(el('span', { class: 'team ' + (inA ? 'team-a' : 'team-b'), text: inA ? 'A 隊' : 'B 隊' })); }
+      const info = el('span', { text: gross ? `合計 ${gross}（${fmt(gross - parPlayed).replace('+0', 'E')}）` : '尚未計分' });
+      const set = (nv) => { S.scores[i][h] = nv == null ? null : Math.max(1, Math.min(15, nv)); save(); renderScore(); };
+      const val = el('div', { class: 'val ' + (v == null ? 'empty' : v < S.par[h] ? 'under' : v === S.par[h] ? 'par' : v === S.par[h] + 1 ? 'bogey' : 'over'), role: 'button', tabindex: '0', 'aria-label': `${nm[i]} 第 ${h + 1} 洞桿數 ${v ?? '未填'}`, text: v ?? '—' });
+      val.addEventListener('click', () => { if (v == null) set(S.par[h]); });
+      val.addEventListener('keydown', (e) => { if (e.key === 'Enter' && v == null) set(S.par[h]); });
+      const bar = el('span', { class: 'bar' + (pairs ? (pairs[0].includes(i) ? ' ta' : ' tb') : '') });
+      box.append(el('div', { class: 'erow' },
+        bar,
+        el('div', { class: 'nm' }, nameB, info),
+        el('button', { class: 'btn', type: 'button', 'aria-label': `${nm[i]} 減一桿`, text: '−', onclick: () => set(v == null ? S.par[h] - 1 : v - 1) }),
+        val,
+        el('button', { class: 'btn', type: 'button', 'aria-label': `${nm[i]} 加一桿`, text: '＋', onclick: () => set(v == null ? S.par[h] + 1 : v + 1) }),
+      ));
+    });
+    // hole results
+    const hr = $('hres'); hr.replaceChildren();
+    const line = (a, b, c) => hr.append(el('div', { class: c || '' }, el('span', { text: a }), el('span', { text: b })));
+    if (!holeDone(h)) {
+      line('這一洞還沒填完', `${S.scores.filter((r) => r[h] != null).length} / ${N()} 人`);
+      if (pairs) line('拉斯分隊', `A：${pairs[0].map((i) => nm[i]).join('・')}　B：${pairs[1].map((i) => nm[i]).join('・')}`);
+      if (S.g.skins.on) { const c = R.skinsLog.slice(0, h).filter((x) => x.tie).length && R.skinsLog[h - 1] && R.skinsLog[h - 1].tie ? R.skinsLog[h - 1].carry : 0; if (c) line('Skins 累積', `本洞價值 ${c + 1} 洞`); }
+    } else {
+      const P = R.per[h];
+      if (P.las) { const { A, B, sa, sb, amt, mult } = P.las; line(`拉斯　A ${A.map((i) => nm[i]).join('・')} ${sa} 桿 vs B ${B.map((i) => nm[i]).join('・')} ${sb} 桿`, sa === sb ? '平手' : `${sa < sb ? 'A' : 'B'} 隊勝，每人 +${amt}${mult > 1 ? '（博蒂加倍）' : ''}`); }
+      if (P.gsbt) line('金銀銅鐵', P.gsbt.map((v, i) => `${nm[i]} ${fmt(v)}`).join('、'));
+      if (P.skins) line('Skins', P.skins.tie ? `平手，累積 ${P.skins.carry} 洞` : `${nm[P.skins.w]} 吃 ${P.skins.skins} 洞`);
+      if (!P.las && !P.gsbt && !P.skins) line('本洞已填完', '總桿和比洞看累計');
+    }
+    // timing tower
+    const tw = $('tower'); tw.replaceChildren();
+    const ord = R.nm.map((_, i) => i).sort((a, b) => R.total[b] - R.total[a]);
+    ord.forEach((i, k) => { const gap = k === 0 ? '領先' : fmt(R.total[i] - R.total[ord[0]]); tw.append(el('li', {}, el('span', { class: 'p', text: 'P' + (k + 1) }), el('span', { class: 'n', text: R.nm[i] }), el('span', { class: 'v ' + cls(R.total[i]), text: fmt(R.total[i]) }), el('span', { class: 'g', text: gap }))); });
+    // running table
+    renderGameTable($('run-table'), R, true);
+  }
+  $('prev').addEventListener('click', () => { if (S.cur > 0) { S.cur--; save(); renderScore(); } });
+  $('next').addEventListener('click', () => { if (S.cur < 17) { S.cur++; save(); renderScore(); } });
+
+  function renderGameTable(tbl, R, compact) {
+    tbl.replaceChildren();
+    const keys = Object.keys(R.games);
+    const head = el('tr', {}, el('th', { text: '球員' }), ...keys.map((k) => el('th', { text: R.games[k].label })), el('th', { text: '合計' }));
+    tbl.append(el('thead', {}, head));
+    const tb = el('tbody');
+    const order = R.nm.map((_, i) => i).sort((a, b) => R.total[b] - R.total[a]);
+    for (const i of order) tb.append(el('tr', {}, el('td', { text: R.nm[i] }), ...keys.map((k) => el('td', { class: cls(R.games[k].t[i]), text: fmt(R.games[k].t[i]) })), el('td', { class: cls(R.total[i]), text: fmt(R.total[i]), style: 'font-weight:700' })));
+    tbl.append(tb);
+    if (!keys.length) tbl.append(el('tbody', {}, el('tr', {}, el('td', { text: '設定頁還沒開啟任何玩法' }))));
+  }
+
+  /* ---------- settle view ---------- */
+  function renderSettle() {
+    syncScores();
+    const R = compute();
+    $('settle-note').textContent = R.done.length === 18 ? '18 洞全部完成，以下是最終結算。' : `目前完成 ${R.done.length} 洞，以下是暫時結算；只有全員填完的洞才算。`;
+    const pod = $('podium'); pod.replaceChildren();
+    const ord = R.nm.map((_, i) => i).sort((a, b) => R.total[b] - R.total[a]).slice(0, 3);
+    const slot = [1, 0, 2];
+    for (const k of slot) { const i = ord[k]; if (i == null) { pod.append(el('div')); continue; } pod.append(el('div', {}, el('span', { class: 'nm', text: R.nm[i] }), el('span', { class: 'pt ' + cls(R.total[i]), text: fmt(R.total[i]) + ' 點' }), el('span', { class: 'st s' + (k + 1), text: 'P' + (k + 1) }))); }
+    const pay = $('pay'); pay.replaceChildren();
+    const tr = transfers(R.total, R.nm);
+    if (!tr.length) pay.append(el('div', {}, el('span', { text: '目前沒有人需要付款' })));
+    for (const t of tr) pay.append(el('div', {}, el('span', { text: `${t.from} → ${t.to}` }), el('b', { text: `${Math.round(t.amt * 10) / 10} 點` })));
+    renderGameTable($('game-table'), R, false);
+    // card
+    const ct = $('card-table'); ct.replaceChildren();
+    const hrow = el('tr', {}, el('th', { text: '洞' }));
+    for (let h = 0; h < 18; h++) { hrow.append(el('th', { text: h + 1 })); if (h === 8) hrow.append(el('th', { text: '前' })); }
+    hrow.append(el('th', { text: '後' }), el('th', { text: '總' }));
+    const prow = el('tr', {}, el('td', { text: 'Par' }));
+    const sumPar = (a, b) => S.par.slice(a, b).reduce((x, y) => x + y, 0);
+    for (let h = 0; h < 18; h++) { prow.append(el('td', { text: S.par[h] })); if (h === 8) prow.append(el('td', { text: sumPar(0, 9) })); }
+    prow.append(el('td', { text: sumPar(9, 18) }), el('td', { text: sumPar(0, 18) }));
+    const tb = el('tbody', {}, prow);
+    S.scores.forEach((r, i) => {
+      const row = el('tr', {}, el('td', { text: R.nm[i] }));
+      const s = (a, b) => r.slice(a, b).reduce((x, y) => x + (y || 0), 0) || '';
+      for (let h = 0; h < 18; h++) { row.append(el('td', { class: r[h] != null && r[h] < S.par[h] ? 'u' : '', text: r[h] ?? '' })); if (h === 8) row.append(el('td', { text: s(0, 9) })); }
+      row.append(el('td', { text: s(9, 18) }), el('td', { text: s(0, 18), style: 'font-weight:700' }));
+      tb.append(row);
+    });
+    ct.append(el('thead', {}, hrow), tb);
+    // skins
+    $('skins-card').hidden = !S.g.skins.on;
+    if (S.g.skins.on) {
+      const st = $('skins-table'); st.replaceChildren();
+      st.append(el('thead', {}, el('tr', {}, el('th', { text: '洞' }), el('th', { text: '結果' }), el('th', { text: '吃到點數' }))));
+      const b = el('tbody');
+      for (const x of R.skinsLog) { if (x.pending) continue; b.append(el('tr', {}, el('td', { text: x.h + 1 }), el('td', { text: x.tie ? `平手，累積 ${x.carry} 洞` : `${R.nm[x.w]} 吃 ${x.skins} 洞` }), el('td', { text: x.tie ? '—' : `+${x.amt}` }))); }
+      if (R.games.skins && R.games.skins.carry && R.done.length === 18) b.append(el('tr', {}, el('td', { text: '尾' }), el('td', { text: `最後 ${R.games.skins.carry} 洞平手未結算` }), el('td', { text: '—' })));
+      st.append(b);
+    }
+  }
+
+  /* ---------- LINE (LIFF) ---------- */
+  const LIFF_ID = window.LIFF_ID || '';
+  let liffReady = false;
+  if (window.liff && LIFF_ID) {
+    liff.init({ liffId: LIFF_ID }).then(async () => {
+      liffReady = true;
+      if (!liff.isInClient() && !liff.isLoggedIn()) { liff.login(); return; }
+      try { const p = await liff.getProfile(); $('hdr-sub').textContent = p.displayName + ' 記分中'; } catch (e) {}
+    }).catch(() => {});
+  }
+  function settleText() {
+    const R = compute();
+    const lines = ['⛳ 沖天炮賭局結算（' + R.done.length + '/18 洞）'];
+    const ord = R.nm.map((_, i) => i).sort((a, b) => R.total[b] - R.total[a]);
+    ord.forEach((i, k) => lines.push('P' + (k + 1) + ' ' + R.nm[i] + ' ' + fmt(R.total[i]) + ' 點'));
+    const tr = transfers(R.total, R.nm);
+    if (tr.length) { lines.push('— 誰付誰 —'); for (const x of tr) lines.push(x.from + ' → ' + x.to + ' ' + Math.round(x.amt * 10) / 10 + ' 點'); }
+    return lines.join('\n');
+  }
+  $('share-line').addEventListener('click', async () => {
+    const text = settleText(); const msg = $('share-msg');
+    try {
+      if (liffReady && liff.isApiAvailable('shareTargetPicker')) {
+        const r = await liff.shareTargetPicker([{ type: 'text', text }]);
+        msg.textContent = r ? '已傳送到 LINE' : '已取消';
+        return;
+      }
+    } catch (e) {}
+    try { await navigator.clipboard.writeText(text); msg.textContent = '已複製結算文字，貼到 LINE 即可'; }
+    catch (e) { msg.textContent = '請手動複製：' + text; }
+  });
+
+  renderSetup(); renderPars(); bindGames(); gameState();
+  $('course').value = S.course;
+  if (S.players.some((p) => p.name.trim()) && S.scores.some((r) => r.some((v) => v != null))) show('score');
+})();
+</script>
+
+</body>
+</html>
